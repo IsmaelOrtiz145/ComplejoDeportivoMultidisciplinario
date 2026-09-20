@@ -160,16 +160,16 @@ Estado de una instalación que ha llegado al final de su vida operativa y ya no 
 
 Un sector puede encontrarse en uno de los siguientes estados:
 
-- HABILITADA
-- INHABILITADA
+- HABILITADO
+- INHABILITADO
 - EN_MANTENIMIENTO
 - FUERA_SERVICIO
 
-### HABILITADA
+### HABILITADO
 
 Estado que permite que las instalaciones pertenecientes al sector puedan encontrarse disponibles para su utilización.
 
-### INHABILITADA
+### INHABILITADO
 
 Estado en el que el sector no puede ser utilizado por diversos motivos.
 
@@ -348,7 +348,7 @@ Usuario encargado de la administración general y configuración del sistema.
 
 **Permisos principales:**
 
-- Realizar operaciones CRUD sobre las entidades del sistema.
+- Realizar operaciones CRUD sobre las entidades del sistema, las cuales son: sectores, instalaciones, planes, usuarios, equipamients e items tanto operativos y prestables, beneficios, estacionamiento, reservas
 - Gestionar roles.
 - Configurar planes.
 - Configurar precios.

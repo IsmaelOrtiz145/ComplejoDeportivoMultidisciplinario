@@ -20,7 +20,7 @@ CREATE TABLE Usuarios (
 	fecha_fin_suspension TIMESTAMP,
 	motivo_inhabilitacion TEXT,
 	fecha_inhabilitacion TIMESTAMP,
-	estado TEXT NOT NULL DEFAULT 'HABILITADO' CHECK(estado IN('HABILITADO', 'SUSPENDIDO', 'INHABILITADO', 'PENDIENTE_VERIFICACION'))
+	estado TEXT NOT NULL DEFAULT 'PENDIENTE_VERIFICACION' CHECK(estado IN('HABILITADO', 'SUSPENDIDO', 'INHABILITADO', 'PENDIENTE_VERIFICACION'))
 );
 
 CREATE TABLE Medios_Pago(
@@ -66,7 +66,8 @@ CREATE TABLE Estacionamientos (
 	id_estacionamiento SERIAL PRIMARY KEY,
 	capacidad_maxima INTEGER NOT NULL DEFAULT 0 CHECK(capacidad_maxima >= 0),
 	ubicacion TEXT NOT NULL,
-	tolerancia_maxima_minutos INTEGER NOT NULL DEFAULT 0 CHECK(tolerancia_maxima_minutos >= 0)
+	tolerancia_maxima_minutos INTEGER NOT NULL DEFAULT 0 CHECK(tolerancia_maxima_minutos >= 0),
+	ventana_beneficio_minutos INTEGER NOT NULL DEFAULT 0 CHECK(ventana_beneficio_minutos >= 0)
 );
 
 CREATE TABLE Registros_Estacionamiento (
@@ -172,7 +173,8 @@ CREATE TABLE Reservas(
 	hora_inicio TIME NOT NULL,
 	hora_fin TIME NOT NULL CHECK(hora_fin > hora_inicio),
 	estado TEXT NOT null CHECK(estado IN('CONFIRMADA', 'EN_ESPERA', 'EN_CURSO', 'COMPLETADA', 'SUSPENDIDA', 'AUSENCIA', 'CANCELADA')),
-	precio_final NUMERIC(12, 2) NOT NULL CHECK(precio_final >= 0),
+	precio_inicial NUMERIC(12, 2) NOT NULL CHECK(precio_final >= 0),
+	precio_final NUMERIC(12, 2) CHECK(precio_final >= 0),
 	fecha_creacion TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
 	CONSTRAINT fk_reserva_instalacion
